@@ -14,6 +14,14 @@ module Bundler
       def find_dependency_chain: (String target_name) -> Array[Array[String]]
     end
 
+    class Tree
+      USAGE: String
+
+      def self.start: (Array[String] args) -> void
+      def initialize: (?String? gem_name, ?::Bundler::LockfileParser? locked_gems) -> void
+      def run: () -> void
+    end
+
     class CLI < Thor
       def why: (String? package_name) -> void
     end

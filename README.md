@@ -41,6 +41,31 @@ Directly required by:
 Location: /Users/hsbt/.local/share/gem/specifications/ffi-1.17.3-arm64-darwin.gemspec
 ```
 
+### Dependency tree
+
+`bundle tree` shows the gems in your Gemfile and what each of them depends on:
+
+```bash
+❯ bundle tree
+puma (8.2.1)
+└── nio4r (2.8.1) [~> 2.0]
+rackup (2.3.1)
+└── rack (3.2.9) [>= 3]
+```
+
+`bundle tree <package_name>` shows the gems that depend on the package, up to your Gemfile:
+
+```bash
+❯ bundle tree rack
+rack (3.2.9)
+└── rackup (2.3.1) [>= 3]
+    └── Gemfile
+```
+
+It reads only the lockfile, so the gems do not have to be installed. All groups and all platforms in the lockfile are included. A gem that appears more than once is expanded only the first time, and marked with `(*)` after that.
+
+Bundler 4.0.23 to 4.0.26 and 4.1.0 to 4.1.4 have a built-in `bundle tree` that lists the Bundler commands and hides the one in this plugin.
+
 ## How It Works
 
 The `bundle why` command performs the following:
